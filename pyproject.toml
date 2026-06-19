@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "palmahost"
+version = "0.1.0"
+description = "Official Python SDK for the PalmaHost API"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "PalmaHost" }]
+keywords = ["palmahost", "hosting", "sdk", "api"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.24"]
+
+[project.urls]
+Homepage = "https://palmahost.sh"
+Documentation = "https://docs.palmahost.sh"
+Source = "https://github.com/PalmaHost/python-sdk"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/palmahost"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/palmahost/py.typed" = "palmahost/py.typed"
