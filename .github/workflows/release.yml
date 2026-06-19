@@ -1,0 +1,31 @@
+# Builds and publishes `palmahost` to PyPI on every vX.Y.Z tag, using PyPI
+# Trusted Publishing (OIDC) — no API token/secret needed.
+#
+# One-time PyPI setup (Account -> Publishing -> add a pending publisher):
+#   PyPI Project Name: palmahost
+#   Owner:             PalmaHost
+#   Repository name:   python-sdk
+#   Workflow filename: release.yml
+#   Environment:       (leave blank)
+#
+# The published version comes from pyproject.toml, not the tag.
+name: release
+on:
+  push:
+    tags:
+      - 'v*'
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write # required for Trusted Publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --upgrade build
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
